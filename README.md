@@ -1,44 +1,36 @@
 # Conjectures Lab
 
-> **An open research notebook combining mathematical analysis, exact computational verification (Rust `u128` / SAT), and Lean 4 formalizations for open mathematical conjectures.**
+Mathematical proofs, partial results, reproducible computational audits, and Lean 4 formalizations for open mathematical conjectures in combinatorics, graph theory, and number theory.
 
 **Language:** **English** · [Português](pt/README.md)
 
-**Navigation:** [Home](README.md) · [Rigor & Methodology](METHODOLOGY.md) · [Erdős #287](problems/erdos-287/README.md)
+[Full catalogue](CONTENTS.md) · [Lean status](docs/lean-status.md) · [Rigor & methodology](METHODOLOGY.md) · [History](HISTORY.md)
 
----
+## Results
 
-## Purpose
+| Problem | Lean verification status | Problem | Lean verification status |
+| :--- | :---: | :--- | :---: |
+| **1.** [Kazazi’s backbite reconfiguration conjecture (Conjecture 7.8)](results/kazazi-backbite-reconfig/) | 🟢 | | |
 
-This repository documents real attempts to investigate and prove open mathematical conjectures — **without hiding dead ends, without mislabeling conditional reductions as unconditional proofs, and without hidden `sorry`s**.
+**Verification status legend (aligned with `solved-conjectures`):**
+- `✅` Full Lean 4 verification (zero `sorry`, zero custom axioms, zero `native_decide`).
+- `🟢` Partial Lean 4 verification with a doubly audited computer-assisted proof.
+- `🟡` Partial Lean 4 verification of a written proof.
+- `⬜` Written proof / reproducible checks without Lean 4 verification.
 
-For every conjecture investigated, we strictly separate results into **three layers**:
-1. **On Paper (Theory):** unconditional lemmas, explicit conditional reductions, and honest analyses of the barriers encountered.
-2. **Computational (Reproducible):** exact-arithmetic verifiers (zero floating point in exclusion proofs) and ablation / SAT experiments.
-3. **Formalization (Lean 4):** machine-checked theorems verified by the Lean 4 kernel with zero `sorry`, zero custom axioms, and zero `native_decide`.
+## Partial results on open problems
 
----
+| Problem | Status | Scope & verification | Page |
+| :--- | :---: | :--- | :--- |
+| **Erdős #287** *(Egyptian fractions with gaps $\le 2$)* | 🟡 *(Open — conditional reduction + partial results)* | Exact window, unconditional boundary shrinking, small-prime impossibility, `LinearPrimeCollisionHyp` reduction, exact Rust `u128` verification up to $b \le 10^8$, and Lean 4 formalization up to $b \le 20{,}000$ | [Erdős #287](problems/erdos-287/README.md) |
 
-## Problem Catalogue
+## Collection layout
 
-| Problem | Global Status | Theory (Paper) | Computational Verification | Formalization (Lean 4) | Page |
-| :--- | :---: | :--- | :--- | :--- | :--- |
-| **Erdős #287** *(Egyptian fractions with gaps $\le 2$)* | **Open** *(Conditional reduction + partial results)* | Exact window $\frac{b+1}{e^2} < a < \frac{b}{e}+1$, unconditional boundary shrinking (B.1–B.2), small-prime impossibility (B.3), and `LinearPrimeCollisionHyp` reduction | $0$ counterexamples for all $b \le 10^8$ in Rust (exact `u128`, `0.61s`) + ablation & 58 SAT pseudo-solutions (`M1`) | **100% kernel-verified (Plan B):** equivalence, sharpness $\{2,3,6\}$, $\max\text{-gap} \ge 2$, general $p$-adic engine, certificate up to $b \le 20\,000$, and conditional reduction | [Open Erdős #287](problems/erdos-287/README.md) |
-
----
-
-## Standard Structure for Each Problem
-
-Every folder under `problems/<slug>/` follows the same 7 pure-Markdown tabs (in English, with a Portuguese mirror under `pt/`):
-1. **`README.md`** — Main proposition, equivalences, and sharp examples.
-2. **`STATUS.md`** — Literature state of the art prior to our investigation.
-3. **`CONTRIBUTION.md`** — Our contribution (unconditional partial theorems and conditional reductions).
-4. **`COMPUTATIONAL.md`** — Computational lab and reproduction commands.
-5. **`LEAN.md`** — Lean 4 module DAG and `#print axioms` audit.
-6. **`BARRIERS.md`** — Why we did not close the full proof (barriers and discarded routes).
-7. **`OPEN_QUESTIONS.md`** — What remains open and how to collaborate.
-
----
+- **`results/<slug>/`** — Complete or computer-assisted resolutions with `README.md`, `PROOF.md`, `AUDIT.md`, `FORMALIZATION.md`, reproducible verification scripts, and Lean 4 modules.
+- **`problems/<slug>/`** — Open-problem investigations and partial results (with Portuguese mirrors under `pt/`).
+- **`docs/lean-status.md`** — Authoritative Lean 4 verification status and axiom-audit summary.
+- **`CONTENTS.md`** — Full catalogue of results and exact scopes.
+- **`HISTORY.md`** — Chronological log of collection updates.
 
 ## License
 
