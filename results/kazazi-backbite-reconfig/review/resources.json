@@ -1,0 +1,57 @@
+﻿[
+    {
+        "step":  "rustc",
+        "seconds":  4.2227403,
+        "peakWorkingSetBytes":  10952704
+    },
+    {
+        "step":  "all mask classes k=2..10",
+        "seconds":  3.9431076,
+        "peakWorkingSetBytes":  19820544
+    },
+    {
+        "step":  "all labelled masks k=2..7",
+        "seconds":  1.291075,
+        "peakWorkingSetBytes":  6668288
+    },
+    {
+        "step":  "census, stages, directions",
+        "seconds":  26.895218099999997,
+        "peakWorkingSetBytes":  220917760
+    },
+    {
+        "step":  "small residual inputs",
+        "seconds":  0.6410931,
+        "peakWorkingSetBytes":  92332032
+    },
+    {
+        "step":  "compile small certificate producer",
+        "seconds":  9.5740213,
+        "peakWorkingSetBytes":  11034624
+    },
+    {
+        "step":  "small residual proofs",
+        "seconds":  9.2454422999999988,
+        "peakWorkingSetBytes":  13398016
+    },
+    {
+        "step":  "historical predicates on every residual key",
+        "seconds":  2.5169368999999997,
+        "peakWorkingSetBytes":  12894208
+    },
+    {
+        "step":  "compare post-circuit key sets",
+        "seconds":  0.45048679999999997,
+        "peakWorkingSetBytes":  92200960
+    },
+    {
+        "step":  "mixed lengths and mutations",
+        "seconds":  3.9843802999999998,
+        "peakWorkingSetBytes":  147415040
+    },
+    {
+        "step":  "length-domain coverage",
+        "seconds":  1.2047035,
+        "peakWorkingSetBytes":  150061056
+    }
+]
